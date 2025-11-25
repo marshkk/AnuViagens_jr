@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'home_screen.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 class CadCliente extends StatefulWidget {
   const CadCliente({super.key});
@@ -14,6 +15,10 @@ class _CadClienteState extends State<CadCliente> {
   final formKey = GlobalKey<FormState>(); // chave para o cadastro
   final TextEditingController nomeController = TextEditingController();
   final TextEditingController cpfController = TextEditingController();
+  final cpfMask = MaskTextInputFormatter(
+    mask: '###.###.###-##',
+    filter: {"#": RegExp(r'[0-9]')},
+  );
   final TextEditingController emailController = TextEditingController();
   final TextEditingController senhaController = TextEditingController();
   final TextEditingController telefoneController = TextEditingController();
@@ -42,6 +47,7 @@ class _CadClienteState extends State<CadCliente> {
               ),
               TextFormField(
                 controller: cpfController,
+                inputFormatters: [cpfMask],
                 decoration: InputDecoration(labelText: 'CPF'),
                 keyboardType: TextInputType.number,
                 validator: (value) {

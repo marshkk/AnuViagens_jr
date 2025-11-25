@@ -25,7 +25,7 @@ class _TelaLoginState extends State<TelaLogin> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Image.asset(
-              'assets\images\logo_cliente1.png',
+              'assets/images/logo_cliente1.png',
               width: 100,
               height: 100,
             ),

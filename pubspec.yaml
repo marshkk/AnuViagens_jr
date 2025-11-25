@@ -19,8 +19,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  http: ^1.5.0
-  carousel_slider: ^4.2.1
+  mask_text_input_formatter: ^2.9.0
+  # outras dependências
 
 dev_dependencies:
   flutter_test:
@@ -30,6 +30,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/icons/
     - assets/images/
+    - assets/icons/
     # - assets/images/logo_cliente1.png
