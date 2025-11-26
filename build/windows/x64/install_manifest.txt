@@ -1,0 +1,16 @@
+D:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64/runner/Debug/data/icudtl.dat
+D:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64/runner/Debug/flutter_windows.dll
+D:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64/runner/Debug/data/flutter_assets/AssetManifest.bin
+D:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64/runner/Debug/data/flutter_assets/AssetManifest.bin.json
+D:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64/runner/Debug/data/flutter_assets/AssetManifest.json
+D:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64/runner/Debug/data/flutter_assets/assets/icons/logo_cliente1.png
+D:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64/runner/Debug/data/flutter_assets/assets/images/bc_paisagem.png
+D:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64/runner/Debug/data/flutter_assets/assets/images/mg_paisagem.jpg
+D:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64/runner/Debug/data/flutter_assets/assets/images/rj_paisagem.avif
+D:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64/runner/Debug/data/flutter_assets/FontManifest.json
+D:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64/runner/Debug/data/flutter_assets/fonts/MaterialIcons-Regular.otf
+D:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64/runner/Debug/data/flutter_assets/kernel_blob.bin
+D:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64/runner/Debug/data/flutter_assets/NativeAssetsManifest.json
+D:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64/runner/Debug/data/flutter_assets/NOTICES
+D:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64/runner/Debug/data/flutter_assets/NOTICES.Z
+D:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64/runner/Debug/data/flutter_assets/shaders/ink_sparkle.frag

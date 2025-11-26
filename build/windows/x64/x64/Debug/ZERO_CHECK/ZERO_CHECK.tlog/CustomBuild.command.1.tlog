@@ -1,0 +1,10 @@
+^D:\TCC_ANUVIAGENS\TCM_ANUVIAGENS_\BUILD\WINDOWS\X64\CMAKEFILES\4D03DC4618D3D989B4118B1037525767\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Professional\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SD:/TCC_AnuViagens/tcm_anuviagens_/windows -BD:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64 --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/TCC_AnuViagens/tcm_anuviagens_/build/windows/x64/tcm_anuviagens_.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

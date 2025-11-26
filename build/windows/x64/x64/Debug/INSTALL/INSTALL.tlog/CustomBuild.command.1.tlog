@@ -1,0 +1,10 @@
+^D:\TCC_ANUVIAGENS\TCM_ANUVIAGENS_\BUILD\WINDOWS\X64\CMAKEFILES\4D03DC4618D3D989B4118B1037525767\INSTALL_FORCE.RULE
+setlocal
+cd .
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
