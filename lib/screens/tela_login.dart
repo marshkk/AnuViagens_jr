@@ -14,7 +14,7 @@ class _TelaLoginState extends State<TelaLogin> {
       appBar: AppBar(
         title: Text('Login'),
         leading: Image.asset(
-          'assets/images/logo_cliente1.png',
+          'assets/icons/logo_cliente1.png',
           width: 50,
           height: 50,
         ),
@@ -25,7 +25,7 @@ class _TelaLoginState extends State<TelaLogin> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Image.asset(
-              'assets/images/logo_cliente1.png',
+              'assets/icons/logo_cliente1.png',
               width: 100,
               height: 100,
             ),

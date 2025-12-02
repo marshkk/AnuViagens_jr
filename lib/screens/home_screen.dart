@@ -2,20 +2,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:tcm_anuviagens_/screens/tela_login.dart';
 
-final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({Key? key}) : super(key: key);
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final PageController _pageController = PageController();
+  late PageController _pageController;
   int _current = 0;
-  Timer? _timer;
-
   final List<String> paisagens = [
     'assets/images/bc_paisagem.png',
     'assets/images/rj_paisagem.avif',
@@ -25,28 +21,19 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(const Duration(seconds: 3), (_) {
-      if (paisagens.isEmpty) return;
-      _current = (_current + 0) % paisagens.length;
-      if (_pageController.hasClients) {
-        _pageController.animateToPage(
-          _current,
-          duration: const Duration(milliseconds: 500),
-          curve: Curves.easeInOut,
-        );
-      }
-    });
+    _pageController = PageController();
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
     _pageController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+
     return Scaffold(
       appBar: AppBar(
         leading: Padding(
@@ -61,10 +48,10 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         actions: [
           PopupMenuButton<String>(
-            icon: Icon(Icons.menu),
+            icon: const Icon(Icons.menu),
             onSelected: (value) {
               switch (value) {
-                case 'login':
+                case 'Login':
                   Navigator.push(
                     context,
                     MaterialPageRoute(builder: (context) => const TelaLogin()),
@@ -77,9 +64,9 @@ class _HomeScreenState extends State<HomeScreen> {
               }
             },
             itemBuilder: (BuildContext context) => [
-              PopupMenuItem(value: 'login', child: Text('Login')),
-              PopupMenuItem(value: 'Viagens', child: Text('Viagens')),
-              PopupMenuItem(value: 'Hotéis', child: Text('Hotéis')),
+              const PopupMenuItem(value: 'Login', child: Text('Login')),
+              const PopupMenuItem(value: 'Viagens', child: Text('Viagens')),
+              const PopupMenuItem(value: 'Hotéis', child: Text('Hotéis')),
             ],
           ),
         ],
@@ -89,29 +76,56 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           if (paisagens.isEmpty)
             Container(
-              height: 200,
+              height: screenHeight * 0.3,
               color: Colors.grey[300],
               alignment: Alignment.center,
               child: const Text('Nenhuma imagem disponível'),
             )
           else
-            SizedBox(
-              height: 200,
-              width: double.infinity,
-              child: PageView.builder(
-                controller: _pageController,
-                itemCount: paisagens.length,
-                itemBuilder: (context, index) {
-                  final path = paisagens[index];
-                  return Image.asset(
-                    path,
-                    fit: BoxFit.cover,
-                    width: double.infinity,
-                    errorBuilder: (_, __, ___) =>
-                        Container(color: Colors.grey[300]),
-                  );
-                },
-              ),
+            Column(
+              children: [
+                SizedBox(
+                  height: screenHeight * 0.3, // ocupa 30% da tela
+                  width: double.infinity,
+                  child: PageView.builder(
+                    controller: _pageController,
+                    itemCount: paisagens.length,
+                    onPageChanged: (index) {
+                      setState(() {
+                        _current = index;
+                      });
+                    },
+                    itemBuilder: (context, index) {
+                      final path = paisagens[index];
+                      return Image.asset(
+                        path,
+                        fit: BoxFit.fill,
+                        width: double.infinity,
+                        errorBuilder: (_, __, ___) =>
+                            Container(color: Colors.grey[300]),
+                      );
+                    },
+                  ),
+                ),
+                // Indicadores de página
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(paisagens.length, (index) {
+                    return Container(
+                      width: 8,
+                      height: 8,
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: _current == index ? Colors.blue : Colors.grey,
+                      ),
+                    );
+                  }),
+                ),
+              ],
             ),
         ],
       ),
